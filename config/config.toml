@@ -367,6 +367,11 @@ run_quietly() {
 
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
+if [ "$is_cloudflare" = true ]; then
+	mise run bootstrap:warp-certs
+	. "$HOME/.local/share/cloudflare-warp-certs/config.sh"
+fi
+
 mise run assets:rex:install
 mise run assets:fonts:install
 mise run assets:tailwind-plus:update

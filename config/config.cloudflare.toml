@@ -4,7 +4,18 @@
 [bootstrap.packages]
 "brew:glab" = "latest"
 "brew:cloudflared" = "latest"
+"brew-cli:cloudflare/engineering/cloudflare-certs" = "latest"
 "brew-cli:cloudflare/engineering/harness-proxy" = "latest"
+
+[tasks."bootstrap:warp-certs"]
+description = "Configure Cloudflare WARP certificates"
+raw = true
+quiet = true
+run = '''
+set -eu
+echo "WARP certificates: configuring system and application trust..."
+install-cloudflare-warp-certs
+'''
 
 [bootstrap.directories]
 "~/.ssh/cloudflare" = { mode = "0711" }
