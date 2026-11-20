@@ -1,0 +1,5 @@
+#!/bin/sh
+#MISE description="Cycle saved layouts for the connected displays"
+#MISE quiet=true
+set -eu
+exec /usr/bin/python3 "$HOME/.config/mise/scripts/displays.py" next "$@"

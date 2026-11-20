@@ -11,6 +11,7 @@ import sys
 
 
 ROOT = Path.home() / ".config/mise/displays"
+STATE = Path.home() / ".local/state/gregd/display-profiles.json"
 DISPLAYPLACER = "/opt/homebrew/bin/displayplacer"
 
 
@@ -60,24 +61,40 @@ def profile_path(name):
     return ROOT / (name + ".json")
 
 
+def selection_key(profile):
+    return "|".join(sorted(d["id"] for d in profile["displays"]))
+
+
+def selections():
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def remember(path):
+    saved = selections()
+    saved[selection_key(json.loads(path.read_text()))] = path.stem
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    temporary = STATE.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(saved, indent=2) + "\n")
+    temporary.replace(STATE)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("save").add_argument("name")
     commands.add_parser("apply").add_argument("name")
     commands.add_parser("auto")
+    commands.add_parser("next")
     args = parser.parse_args()
     displays = connected()
     if args.command == "save":
         path = profile_path(args.name)
         profile = {"displays": [{"id": d["id"], "settings": d["settings"]} for d in displays]}
-        for other in ROOT.glob("*.json"):
-            if other != path and matching(json.loads(other.read_text()), displays) is not None:
-                raise ValueError("This display set already belongs to profile " + other.stem + ". Update that profile instead.")
         ROOT.mkdir(parents=True, exist_ok=True)
         temporary = path.with_suffix(".json.tmp")
         temporary.write_text(json.dumps(profile, indent=2) + "\n")
         temporary.replace(path)
+        remember(path)
         print("Displays: saved " + args.name + ".")
         return
     if args.command == "apply":
@@ -94,14 +111,25 @@ def main():
         if not matches:
             print("Displays: no matching profile; leaving configuration unchanged.")
             return
-        if len(matches) != 1:
-            raise ValueError("Multiple profiles match; remove the duplicate display set.")
-        path, command = matches[0]
+        key = selection_key(json.loads(matches[0][0].read_text()))
+        preferred = selections().get(key)
+        selected = next((i for i, (p, _) in enumerate(matches) if p.stem == preferred), None)
+        if args.command == "next":
+            path, command = matches[0 if selected is None else (selected + 1) % len(matches)]
+        elif selected is not None:
+            path, command = matches[selected]
+        elif len(matches) == 1:
+            path, command = matches[0]
+        else:
+            print("Displays: choose a profile with displays:apply: " + ", ".join(p.stem for p, _ in matches))
+            return
     current = ["id:" + d["persistent"] + " " + d["settings"] for d in displays]
     if sorted(current) == sorted(command):
+        remember(path)
         print("Displays: " + path.stem + " already applied.")
         return
     subprocess.run([DISPLAYPLACER, *command], check=True)
+    remember(path)
     print("Displays: applied " + path.stem + ".")
 
 
