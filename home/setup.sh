@@ -1,6 +1,28 @@
 #!/bin/sh
 set -eu
 
+if xcode-select -p >/dev/null 2>&1; then
+	echo "Command Line Tools for Xcode: already installed."
+else
+	echo "Command Line Tools for Xcode: installing..."
+	touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+	updates=$(softwareupdate --list)
+	clt_package=$(printf '%s\n' "$updates" | awk '
+		/\*.*Command Line/ {
+			sub(/^[[:space:]]*\*[[:space:]]*(Label:[[:space:]]*)?/, "")
+			package = $0
+		}
+		END { print package }
+	')
+	if [ -z "$clt_package" ]; then
+		echo "Command Line Tools for Xcode: no update found." >&2
+		exit 1
+	fi
+	sudo softwareupdate --install "$clt_package" --verbose
+	xcode-select -p >/dev/null
+	echo "Command Line Tools for Xcode: installed."
+fi
+
 if ! mise_bin=$(command -v mise); then
 	mise_bin="$HOME/.local/bin/mise"
 	if [ ! -x "$mise_bin" ]; then
