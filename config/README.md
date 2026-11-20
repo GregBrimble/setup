@@ -1,7 +1,5 @@
 # Mac setup
 
-Install Command Line Tools for Xcode (`xcode-select --install`), then:
-
 ```sh
 curl -fsSL https://raw.githubusercontent.com/GregBrimble/setup/main/home/setup.sh -o /tmp/setup.sh
 /bin/sh /tmp/setup.sh --adopt

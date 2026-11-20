@@ -26,7 +26,7 @@ recipients = ["age1fc7ev2ppfzndqvm8fk0v6647pnp35quy37vk274zwv0guzh2edps5flrle"]
 "~/.local/share/private-assets" = { mode = "0700" }
 
 [bootstrap.hooks.pre-packages]
-description = "Set up Device Identity, Command Line Tools for Xcode, and Homebrew"
+description = "Set up Device Identity and Homebrew"
 run = '''
 set -eu
 
@@ -58,27 +58,6 @@ if [ "$is_cloudflare" = true ]; then
 	fi
 fi
 
-if xcode-select -p >/dev/null 2>&1; then
-	echo "Command Line Tools for Xcode: already installed."
-else
-	echo "Command Line Tools for Xcode: installing..."
-	touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
-	updates=$(softwareupdate --list)
-	clt_package=$(printf '%s\n' "$updates" | awk '
-		/\*.*Command Line/ {
-			sub(/^[[:space:]]*\*[[:space:]]*(Label:[[:space:]]*)?/, "")
-			package = $0
-		}
-		END { print package }
-	')
-	if [ -z "$clt_package" ]; then
-		echo "Command Line Tools for Xcode: no update found." >&2
-		exit 1
-	fi
-	softwareupdate --install "$clt_package" --verbose
-	xcode-select -p >/dev/null
-	echo "Command Line Tools for Xcode: installed."
-fi
 
 if command -v brew >/dev/null 2>&1; then
 	echo "Homebrew: already installed."
