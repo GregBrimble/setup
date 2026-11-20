@@ -1,0 +1,16 @@
+[include]
+	path = "{{ env.HOME }}/.local/share/cloudflare-warp-certs/gitconfig"
+[includeIf "hasconfig:remote.*.url:git@*.cfdata.org:*/**"]
+	path = ~/.config/mise/git-cloudflare.config
+[includeIf "hasconfig:remote.*.url:ssh://*.cfdata.org/**"]
+	path = ~/.config/mise/git-cloudflare.config
+[includeIf "hasconfig:remote.*.url:ssh://*@*.cfdata.org/**"]
+	path = ~/.config/mise/git-cloudflare.config
+[includeIf "hasconfig:remote.*.url:ssh://*.cfdata.org:*/**"]
+	path = ~/.config/mise/git-cloudflare.config
+[includeIf "hasconfig:remote.*.url:ssh://*@*.cfdata.org:*/**"]
+	path = ~/.config/mise/git-cloudflare.config
+[includeIf "hasconfig:remote.*.url:https://*.cfdata.org/**"]
+	path = ~/.config/mise/git-cloudflare.config
+[includeIf "hasconfig:remote.*.url:https://*.cfdata.org:*/**"]
+	path = ~/.config/mise/git-cloudflare.config
