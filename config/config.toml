@@ -106,6 +106,7 @@ SUEnableAutomaticChecks = true
 [bootstrap.macos.launchd.agents.gregd]
 program = "~/.local/libexec/gregd"
 args = [
+    "--display-command", "{{ env.HOME }}/.config/mise/scripts/displays.py",
     "dev.mise.gregd.downloads-cleanup", "86400",
     "/bin/sh", "{{ env.HOME }}/.config/mise/scripts/cleanup-downloads.sh",
     "{{ env.HOME }}/Downloads",
@@ -307,7 +308,7 @@ fi
 temporary=$(mktemp "$binary.XXXXXX")
 readonly temporary
 trap 'rm -f "$temporary"' 0
-/usr/bin/xcrun clang -fobjc-arc -O2 -framework Foundation "$source" -o "$temporary"
+/usr/bin/xcrun clang -fobjc-arc -O2 -framework Foundation -framework CoreGraphics "$source" -o "$temporary"
 "$temporary" --help >/dev/null
 mv -f "$temporary" "$binary"
 printf '%s\n' "$fingerprint" > "$binary.sha256"

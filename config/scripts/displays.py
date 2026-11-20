@@ -27,7 +27,7 @@ def connected():
     displays = []
     for arg in shlex.split(command)[1:]:
         identity, settings = arg.split(" ", 1)
-        persistent = identity.removeprefix("id:") if hasattr(str, "removeprefix") else identity[3:]
+        persistent = identity[3:]
         if "+" in persistent:
             raise ValueError("Mirrored layouts are not supported by this helper.")
         if persistent not in headers:

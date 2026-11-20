@@ -1,9 +1,14 @@
 #import <Foundation/Foundation.h>
+#import <CoreGraphics/CoreGraphics.h>
 #import <dispatch/dispatch.h>
 #include <math.h>
 #include <stdlib.h>
 
 static NSBackgroundActivityScheduler *activity;
+static NSArray<NSString *> *displayCommand;
+static NSSet<NSNumber *> *lastDisplays;
+static NSUInteger displayGeneration;
+static dispatch_queue_t displayQueue;
 static int runCommand(NSArray<NSString *> *command) {
     @autoreleasepool {
         NSTask *task = [NSTask new];
@@ -21,13 +26,45 @@ static int runCommand(NSArray<NSString *> *command) {
     }
 }
 
+static void scheduleDisplayProfile(void) {
+    NSUInteger generation = ++displayGeneration;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        if (generation != displayGeneration) return;
+        uint32_t count = 0;
+        if (CGGetOnlineDisplayList(0, NULL, &count) != kCGErrorSuccess || count == 0) return;
+        NSMutableData *storage = [NSMutableData dataWithLength:count * sizeof(CGDirectDisplayID)];
+        CGDirectDisplayID *ids = storage.mutableBytes;
+        if (CGGetOnlineDisplayList(count, ids, &count) != kCGErrorSuccess) return;
+        NSMutableSet<NSNumber *> *connected = [NSMutableSet set];
+        for (uint32_t i = 0; i < count; i++) [connected addObject:@(ids[i])];
+        if ([lastDisplays isEqualToSet:connected]) return;
+        lastDisplays = [connected copy];
+        dispatch_async(displayQueue, ^{
+            runCommand(displayCommand);
+        });
+    });
+}
+
+static void displayChanged(CGDirectDisplayID display, CGDisplayChangeSummaryFlags flags, void *context) {
+    if (flags & kCGDisplayBeginConfigurationFlag) return;
+    dispatch_async(dispatch_get_main_queue(), ^{ scheduleDisplayProfile(); });
+}
+
 int main(void) {
     @autoreleasepool {
         NSArray<NSString *> *args = NSProcessInfo.processInfo.arguments;
         if (args.count == 2 && [args[1] isEqualToString:@"--help"]) {
             puts("gregd ACTIVITY_ID INTERVAL_SECONDS COMMAND [ARG...]\n"
+                 "gregd --display-command SCRIPT ACTIVITY_ID INTERVAL_SECONDS COMMAND [ARG...]\n"
                  "gregd --once COMMAND [ARG...]");
             return 0;
+        }
+        if (args.count >= 3 && [args[1] isEqualToString:@"--display-command"]) {
+            if (![args[2] isAbsolutePath]) return 64;
+            displayCommand = @[@"/usr/bin/python3", args[2], @"auto"];
+            NSMutableArray *remaining = [args mutableCopy];
+            [remaining removeObjectsInRange:NSMakeRange(1, 2)];
+            args = remaining;
         }
         BOOL once = args.count >= 2 && [args[1] isEqualToString:@"--once"];
         NSUInteger commandIndex = once ? 2 : 3;
@@ -47,6 +84,15 @@ int main(void) {
         activity = [[NSBackgroundActivityScheduler alloc] initWithIdentifier:args[1]];
         activity.repeats = YES;
         activity.interval = interval;
+        if (displayCommand) {
+            displayQueue = dispatch_queue_create("com.gregbrimble.gregd.displays", DISPATCH_QUEUE_SERIAL);
+            CGError error = CGDisplayRegisterReconfigurationCallback(displayChanged, NULL);
+            if (error != kCGErrorSuccess) {
+                NSLog(@"Could not watch display connections: %d", error);
+                return 1;
+            }
+            scheduleDisplayProfile();
+        }
         [activity scheduleWithBlock:^(NSBackgroundActivityCompletionHandler completion) {
             @autoreleasepool {
                 if (activity.shouldDefer) {

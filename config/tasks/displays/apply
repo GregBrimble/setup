@@ -1,0 +1,5 @@
+#!/bin/sh
+#MISE description="Apply a saved layout when its displays are connected"
+#MISE quiet=true
+set -eu
+exec /usr/bin/python3 "$HOME/.config/mise/scripts/displays.py" apply "$@"
