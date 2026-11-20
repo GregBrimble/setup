@@ -1,0 +1,12 @@
+{
+  "displays": [
+    {
+      "id": "s1093815893",
+      "settings": "res:3840x2160 hz:60 color_depth:8 enabled:true scaling:off origin:(0,0) degree:0"
+    },
+    {
+      "id": "s4251086178",
+      "settings": "res:1800x1169 hz:120 color_depth:8 enabled:true scaling:on origin:(-1800,1505) degree:0"
+    }
+  ]
+}
