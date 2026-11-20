@@ -1,4 +1,5 @@
 #import <Foundation/Foundation.h>
+#import <AppKit/AppKit.h>
 #import <CoreGraphics/CoreGraphics.h>
 #import <dispatch/dispatch.h>
 #include <math.h>
@@ -7,9 +8,11 @@
 static NSBackgroundActivityScheduler *activity;
 static NSArray<NSString *> *displayCommand;
 static NSSet<NSNumber *> *lastDisplays;
+static NSSet<NSNumber *> *observedDisplays;
 static NSUInteger displayGeneration;
 static BOOL displayConnectionChanged;
 static dispatch_queue_t displayQueue;
+static id screenObserver;
 static int runCommand(NSArray<NSString *> *command) {
     @autoreleasepool {
         NSTask *task = [NSTask new];
@@ -27,20 +30,26 @@ static int runCommand(NSArray<NSString *> *command) {
     }
 }
 
+static NSSet<NSNumber *> *connectedDisplays(void) {
+    uint32_t count = 0;
+    if (CGGetOnlineDisplayList(0, NULL, &count) != kCGErrorSuccess || count == 0) return nil;
+    NSMutableData *storage = [NSMutableData dataWithLength:count * sizeof(CGDirectDisplayID)];
+    CGDirectDisplayID *ids = storage.mutableBytes;
+    if (CGGetOnlineDisplayList(count, ids, &count) != kCGErrorSuccess) return nil;
+    NSMutableSet<NSNumber *> *connected = [NSMutableSet set];
+    for (uint32_t i = 0; i < count; i++) [connected addObject:@(ids[i])];
+    return [connected copy];
+}
+
 static void scheduleDisplayProfile(void) {
     NSUInteger generation = ++displayGeneration;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
         if (generation != displayGeneration) return;
-        uint32_t count = 0;
-        if (CGGetOnlineDisplayList(0, NULL, &count) != kCGErrorSuccess || count == 0) {
+        NSSet<NSNumber *> *connected = connectedDisplays();
+        if (!connected) {
             NSLog(@"Displays: could not enumerate connected displays.");
             return;
         }
-        NSMutableData *storage = [NSMutableData dataWithLength:count * sizeof(CGDirectDisplayID)];
-        CGDirectDisplayID *ids = storage.mutableBytes;
-        if (CGGetOnlineDisplayList(count, ids, &count) != kCGErrorSuccess) return;
-        NSMutableSet<NSNumber *> *connected = [NSMutableSet set];
-        for (uint32_t i = 0; i < count; i++) [connected addObject:@(ids[i])];
         BOOL connectionChanged = displayConnectionChanged;
         displayConnectionChanged = NO;
         if (!connectionChanged && [lastDisplays isEqualToSet:connected]) {
@@ -102,7 +111,21 @@ int main(void) {
         activity.repeats = YES;
         activity.interval = interval;
         if (displayCommand) {
+            [NSApplication sharedApplication];
+            [NSApp setActivationPolicy:NSApplicationActivationPolicyProhibited];
             displayQueue = dispatch_queue_create("com.gregbrimble.gregd.displays", DISPATCH_QUEUE_SERIAL);
+            observedDisplays = connectedDisplays();
+            screenObserver = [NSNotificationCenter.defaultCenter
+                addObserverForName:NSApplicationDidChangeScreenParametersNotification
+                object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *notification) {
+                    NSSet<NSNumber *> *connected = connectedDisplays();
+                    if (connected && ![observedDisplays isEqualToSet:connected]) {
+                        displayConnectionChanged = YES;
+                        observedDisplays = connected;
+                    }
+                    NSLog(@"Displays: received AppKit screen-change notification (%lu online).", (unsigned long)connected.count);
+                    scheduleDisplayProfile();
+                }];
             CGError error = CGDisplayRegisterReconfigurationCallback(displayChanged, NULL);
             if (error != kCGErrorSuccess) {
                 NSLog(@"Could not watch display connections: %d", error);
@@ -122,7 +145,8 @@ int main(void) {
             }
         }];
         NSLog(@"Scheduled background activity with macOS: interval %.0f seconds, tolerance %.0f seconds", activity.interval, activity.tolerance);
-        CFRunLoopRun();
+        if (displayCommand) [NSApp run];
+        else CFRunLoopRun();
     }
     return 0;
 }

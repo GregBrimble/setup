@@ -308,7 +308,7 @@ fi
 temporary=$(mktemp "$binary.XXXXXX")
 readonly temporary
 trap 'rm -f "$temporary"' 0
-/usr/bin/xcrun clang -fobjc-arc -O2 -framework Foundation -framework CoreGraphics "$source" -o "$temporary"
+/usr/bin/xcrun clang -fobjc-arc -O2 -framework Foundation -framework AppKit -framework CoreGraphics "$source" -o "$temporary"
 "$temporary" --help >/dev/null
 mv -f "$temporary" "$binary"
 printf '%s\n' "$fingerprint" > "$binary.sha256"
