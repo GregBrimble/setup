@@ -124,4 +124,5 @@ int main(void) {
         NSLog(@"Scheduled background activity with macOS: interval %.0f seconds, tolerance %.0f seconds", activity.interval, activity.tolerance);
         CFRunLoopRun();
     }
+    return 0;
 }
