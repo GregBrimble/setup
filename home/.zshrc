@@ -4,6 +4,7 @@ elif [ -x "$HOME/.local/bin/mise" ]; then
 	eval "$("$HOME/.local/bin/mise" activate zsh)"
 fi
 
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 if (( ! $+functions[compdef] )); then
 	autoload -Uz compinit
 	compinit

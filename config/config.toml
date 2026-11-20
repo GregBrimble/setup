@@ -369,6 +369,9 @@ run_quietly() {
 
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
+run_quietly mise completion zsh --install
+echo "mise zsh completion: ready."
+
 if [ "$is_cloudflare" = true ]; then
 	mise run bootstrap:warp-certs
 	. "$HOME/.local/share/cloudflare-warp-certs/config.sh"
