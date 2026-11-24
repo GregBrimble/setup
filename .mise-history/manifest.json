@@ -21,6 +21,12 @@
       "variants": []
     },
     {
+      "path": "home/.codex/AGENTS.md",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.local/share/private-assets",
       "autosave": true,
       "encrypt": true,
