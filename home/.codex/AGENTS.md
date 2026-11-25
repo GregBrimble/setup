@@ -1,25 +1,19 @@
-# Stylistic
+# Style
 
-Use explicit relative filesystem paths wherever the syntax and semantics allow:
-start them with `./` or `../`, and end directory paths with `/`. For example,
-prefer `"include": ["./src/"]` over `"include": ["src"]` in a TSConfig.
+Use explicit relative paths where supported. Start with `./` or `../` and end
+directory paths with `/`, as in `"include": ["./src/"]` in a TSConfig.
+Use correct names and capitalization, such as GitHub and Command Line Tools for Xcode.
 
-Use proper names and their correct capitalization, such as TSConfig, GitHub,
-and Command Line Tools for Xcode.
+# Scope
 
-# Feature Scope
+Use the target branch as the baseline for code, tests, and docs. Cover the final
+behavior and preserve existing behavior unless the change intentionally alters it.
+Remove tests, docs, and compatibility code for superseded working-branch versions.
+Keep them if those versions shipped or compatibility is explicitly required.
 
-Use the target branch as the baseline for feature work, tests, and documentation.
-Cover the behavior the final change adds or modifies, and preserve existing
-behavior from the target branch unless the feature intentionally changes it.
-Remove tests, documentation, and compatibility code that only account for earlier
-versions of the feature that were superseded on the working branch. Keep them
-when those versions shipped or there is an explicit compatibility requirement.
+# Tests
 
-# Test Coverage
-
-If a regression differs only in its input or setup, use the input that reproduces
-it in an existing test, or add a case when both inputs matter. Add a separate
-test only when it verifies a distinct behavior or keeps the setup and assertions
-clearer than a shared test. Keep existing coverage for cases that exercise a
-different outcome or code path.
+If a regression only changes the input or setup, adapt an existing test. Add a case
+if both inputs matter. Use a separate test when it covers distinct behavior or
+makes the setup and assertions clearer. Preserve coverage of distinct outcomes
+and code paths.
