@@ -11,3 +11,32 @@ Use the target branch as the baseline for code, tests, and docs.
 Remove code, tests, and docs specific to approaches abandoned on the working
 branch. Add no tests for their absence. Keep coverage or compatibility for
 behavior that shipped elsewhere or must be supported explicitly.
+
+# Git workflows
+
+## Naming and writing
+
+- Use lowercase branch names in the form `<ticket-number>-<short-description-of-work>`.
+  Example: `wc-123-sync-users-tables-across-dbs`.
+- Use an uppercase ticket number and a sentence-case summary for commit subjects,
+  in the form `<Ticket-number> <Short description of work>`.
+  Example: `WC-123 Sync users tables from db-1 to db-2`.
+- Reserve commit bodies for rare cases where the complexity of the change
+  warrants a specific callout.
+- Use an uppercase ticket number and a title-case summary for merge request
+  (MR) titles, in the form `<Ticket-number> <Short Description of Work>`.
+  Example: `WC-123 Sync users' tables across DBs`.
+- Keep MR descriptions concise, usually at most two sentences. Call out anything
+  particularly unusual or noteworthy for reviewers. Include screenshots for
+  visual changes.
+
+## Commits and review
+
+- Make each commit a logical unit of work.
+- Open every MR as a draft.
+- Before changing a branch, check whether it has an open MR. If it does, check
+  who has reviewed it.
+- If any human other than Greg has reviewed the open MR, make the changes in
+  new commits.
+- Amend the relevant existing commits if there is no open MR, the open MR has
+  no reviews, or its only reviewers are Greg and AI review bots.
