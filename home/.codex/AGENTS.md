@@ -45,5 +45,8 @@ instructions that require a different convention, such as Conventional Commits.
   new commits.
 - Amend the relevant existing commits if there is no open MR, the open MR has
   no reviews, or its only reviewers are Greg and AI review bots.
+- If an MR is open, push changes by default when no human other than Greg
+  has reviewed it. If any human other than Greg has reviewed it, ask Greg
+  before pushing.
 - Use `git push --force-with-lease` when pushing changes that rewrite
   commits already on the remote branch.
