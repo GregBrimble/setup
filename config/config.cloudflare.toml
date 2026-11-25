@@ -30,9 +30,9 @@ readonly script="$temporary/install-cloudflare-warp-certs.sh"
 
 # https://gitlab.cfdata.org/cloudflare/eti/cloudflare-certs/-/merge_requests/30
 glab api --hostname gitlab.cfdata.org \
-	'projects/1659/repository/files/install-cloudflare-warp-certs.sh/raw?ref=a22376dfdd6c0d2de27eaaa3126fee2808e13302' > "$script"
+	'projects/1659/repository/files/install-cloudflare-warp-certs.sh/raw?ref=626dae0762730ca7435868717f671b71164f5e5f' > "$script"
 printf '%s  %s\n' \
-	c252456e5d106c0328f3275464145d83997d7ce389ffc3f8258f7806059892f7 \
+	d0ee8666934409ce6198887f6034cef866dbf443679d36b9fdcda5492c16ca51 \
 	"$script" | /usr/bin/shasum -a 256 -c -
 
 echo "WARP certificates: configuring system and application trust..."
