@@ -6,14 +6,15 @@ Use correct names and capitalization, such as GitHub and Command Line Tools for 
 
 # Scope
 
-Use the target branch as the baseline for code, tests, and docs. Cover the final
-behavior and preserve existing behavior unless the change intentionally alters it.
-Remove tests, docs, and compatibility code for superseded working-branch versions.
-Keep them if those versions shipped or compatibility is explicitly required.
+Use the target branch as the baseline for code, tests, and docs. Preserve its
+behavior unless the final change intentionally alters it. Remove code, tests,
+and docs that exist only for an approach abandoned on the working branch,
+unless it shipped elsewhere or compatibility is explicitly required.
 
 # Tests
 
-If a regression only changes the input or setup, adapt an existing test. Add a case
-if both inputs matter. Use a separate test when it covers distinct behavior or
-makes the setup and assertions clearer. Preserve coverage of distinct outcomes
-and code paths.
+Choose regression tests from the final diff against the target branch. When you
+remove an unshipped approach, delete tests specific to it without replacing them
+with tests that assert its absence. If the final behavior is already covered,
+keep that coverage. For a new regression that differs only in input or setup,
+adapt an existing test or add a case if both inputs matter.
