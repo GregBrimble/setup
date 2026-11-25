@@ -75,6 +75,7 @@ fi
 "brew:displayplacer" = "latest"
 "brew:age" = "latest"
 "brew:gh" = "latest"
+"brew:jq" = "latest"
 "brew:container" = "latest"
 "brew:zoxide" = "latest"
 "brew:try" = "latest"
