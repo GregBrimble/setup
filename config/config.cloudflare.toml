@@ -1,5 +1,6 @@
 [env]
 CF_USERNAME = "gbrimble"
+_.path = ["/opt/homebrew/opt/libpq/bin"]
 
 [bootstrap.brew.taps]
 "cloudflare/engineering" = "git@gitlab.cfdata.org:cloudflare/pkg/homebrew.git"
@@ -8,6 +9,7 @@ CF_USERNAME = "gbrimble"
 [bootstrap.packages]
 "brew:glab" = "latest"
 "brew:cloudflared" = "latest"
+"brew:libpq" = "latest"
 "brew-cli:cloudflare/engineering/cloudflare-certs" = "latest"
 "brew-cli:cloudflare/engineering/harness-proxy" = "latest"
 "brew-cli:hashicorp/tap/vault" = "latest"
