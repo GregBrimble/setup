@@ -1,5 +1,6 @@
 [env]
 CF_USERNAME = "gbrimble"
+VAULT_CACERT = "{{ env.HOME }}/.local/share/cloudflare/cfks.crt"
 _.path = ["/opt/homebrew/opt/libpq/bin"]
 
 [bootstrap.brew.taps]
