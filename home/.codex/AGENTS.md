@@ -13,8 +13,8 @@ unless it shipped elsewhere or compatibility is explicitly required.
 
 # Tests
 
-Choose regression tests from the final diff against the target branch. When you
-remove an unshipped approach, delete tests specific to it without replacing them
-with tests that assert its absence. If the final behavior is already covered,
-keep that coverage. For a new regression that differs only in input or setup,
-adapt an existing test or add a case if both inputs matter.
+Base all new and changed tests on the final behavior relative to the target
+branch. Delete tests specific to abandoned, unshipped approaches without adding
+tests to assert their absence. Preserve existing coverage for behavior that still
+applies. If a case differs only in input or setup, adapt an existing test or add
+a case if both inputs matter.
