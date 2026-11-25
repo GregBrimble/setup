@@ -383,6 +383,9 @@ echo "mise zsh completion: ready."
 if [ "$is_cloudflare" = true ]; then
 	mise run bootstrap:warp-certs
 	. "$HOME/.local/share/cloudflare-warp-certs/config.sh"
+	echo "Kubernetes: initializing Cloudflare contexts..."
+	cfctl k8s init
+	echo "Kubernetes: Cloudflare contexts configured."
 fi
 
 mise run assets:rex:install
