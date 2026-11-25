@@ -94,6 +94,9 @@ AppleInterfaceStyleSwitchesAutomatically = false
 [bootstrap.settings.macos.defaults."com.apple.finder"]
 FXRemoveOldTrashItems = true
 
+[bootstrap.settings.macos.defaults."com.apple.Safari"]
+FindOnPageMatchesWordStartsOnly = false
+
 [bootstrap.settings.macos.defaults."org.videolan.vlc"]
 SUEnableAutomaticChecks = true
 
