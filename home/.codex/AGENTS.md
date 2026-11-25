@@ -16,6 +16,11 @@ behavior that shipped elsewhere or must be supported explicitly.
 
 ## Naming and writing
 
+These naming conventions are defaults. Follow any explicit repository
+instructions that require a different convention, such as Conventional Commits.
+
+- If no ticket number is provided, ask for one. If none is supplied after asking,
+  use `WC-000` (`wc-000` in branch names).
 - Use lowercase branch names in the form `<ticket-number>-<short-description-of-work>`.
   Example: `wc-123-sync-users-tables-across-dbs`.
 - Use an uppercase ticket number and a sentence-case summary for commit subjects,
@@ -40,3 +45,5 @@ behavior that shipped elsewhere or must be supported explicitly.
   new commits.
 - Amend the relevant existing commits if there is no open MR, the open MR has
   no reviews, or its only reviewers are Greg and AI review bots.
+- Use `git push --force-with-lease` when pushing changes that rewrite
+  commits already on the remote branch.
