@@ -8,7 +8,6 @@ key_file = "~/.local/share/mise/private-assets/identity.txt"
 exclude = [
     "~/.local/share/mise/private-assets/identity.txt",
     "/opt/homebrew/Library/Taps/gregbrimble/homebrew-private/**",
-    "/opt/homebrew/Library/Taps/gregbrimble/homebrew-setup/**",
     "~/.config/mise/miserc.local.toml",
 ]
 
@@ -253,7 +252,7 @@ for line in sys.stdin:
 	run_quietly brew tap {{ name | quote }} {{ url | quote }}
 {% endfor %}
 	echo "Cloudflare Homebrew taps: ready."
-	mise run bootstrap:cloudflare-formulae
+	run_quietly brew trust --formula hashicorp/tap/vault cloudflare/engineering/dbmgr
 {% endif %}
 fi
 

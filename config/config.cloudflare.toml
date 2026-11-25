@@ -14,20 +14,7 @@ _.path = ["/opt/homebrew/opt/libpq/bin"]
 "brew-cli:cloudflare/engineering/cloudflare-certs" = "latest"
 "brew-cli:cloudflare/engineering/harness-proxy" = "latest"
 "brew-cli:hashicorp/tap/vault" = "latest"
-"brew-cli:gregbrimble/setup/dbmgr" = "latest"
-
-[tasks."bootstrap:cloudflare-formulae"]
-description = "Prepare local Cloudflare Homebrew formulae"
-hide = true
-quiet = true
-run = '''
-set -eu
-repository=$(brew --repository gregbrimble/setup)
-readonly repository
-mkdir -p "$repository/Formula"
-/usr/bin/install -m 0644 "$HOME/.config/mise/formulae/dbmgr.rb" "$repository/Formula/dbmgr.rb"
-brew trust --formula gregbrimble/setup/dbmgr hashicorp/tap/vault
-'''
+"brew-cli:cloudflare/engineering/dbmgr" = "latest"
 
 [tasks."bootstrap:warp-certs"]
 description = "Configure Cloudflare WARP certificates"
