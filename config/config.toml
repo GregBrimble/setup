@@ -97,6 +97,10 @@ FXRemoveOldTrashItems = true
 [bootstrap.settings.macos.defaults."com.apple.dock"]
 static-only = true
 
+[bootstrap.hooks.post-defaults]
+description = "Reload Dock preferences"
+run = "/usr/bin/killall Dock || true"
+
 [bootstrap.settings.macos.defaults."com.apple.Safari"]
 FindOnPageMatchesWordStartsOnly = false
 
