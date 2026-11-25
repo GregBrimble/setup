@@ -65,7 +65,9 @@
   ],
   "exclude": [
     "~/.local/share/mise/private-assets/identity.txt",
-    "/opt/homebrew/Library/Taps/gregbrimble/homebrew-private/**"
+    "/opt/homebrew/Library/Taps/gregbrimble/homebrew-private/**",
+    "/opt/homebrew/Library/Taps/gregbrimble/homebrew-setup/**",
+    "~/.config/mise/miserc.local.toml"
   ],
   "recipients": [
     "age1fc7ev2ppfzndqvm8fk0v6647pnp35quy37vk274zwv0guzh2edps5flrle"

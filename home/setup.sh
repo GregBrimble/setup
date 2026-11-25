@@ -71,4 +71,11 @@ case "$is_cloudflare" in
 		;;
 esac
 
+# This file holds this machine's default profile, separate from shared config.
+if [ "$is_cloudflare" = true ]; then
+	printf 'env = ["cloudflare"]\n' > "$HOME/.config/mise/miserc.local.toml"
+else
+	printf 'env = []\n' > "$HOME/.config/mise/miserc.local.toml"
+fi
+
 exec "$mise_bin" bootstrap --prompt-vars "$@"
