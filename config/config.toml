@@ -253,6 +253,8 @@ for line in sys.stdin:
 {% endfor %}
 	echo "Cloudflare Homebrew taps: ready."
 	run_quietly brew trust --formula hashicorp/tap/vault cloudflare/engineering/dbmgr
+	run_quietly brew trust --formula cloudflare/engineering/cf-k8s-tools \
+		cloudflare/engineering/cfctl cloudflare/engineering/cluster-diff
 {% endif %}
 fi
 
