@@ -94,6 +94,9 @@ AppleInterfaceStyleSwitchesAutomatically = false
 [bootstrap.settings.macos.defaults."com.apple.finder"]
 FXRemoveOldTrashItems = true
 
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+static-only = true
+
 [bootstrap.settings.macos.defaults."com.apple.Safari"]
 FindOnPageMatchesWordStartsOnly = false
 
@@ -441,4 +444,5 @@ Host *
 "~/.zprofile" = { mode = "track" }
 "~/.zshrc" = { mode = "track" }
 "~/Library/Preferences/org.videolan.vlc/vlcrc/preferences" = { source = "vlc-defaults.ini", merge = true, format = "ini" }
+"~/Library/Application Support/Spotify/Users/gregbrimble-user/prefs/quality" = { source = "./spotify-defaults.ini", merge = true, format = "ini" }
 "~/setup.sh" = { mode = "track" }
