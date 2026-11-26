@@ -415,7 +415,7 @@ echo "Bootstrap: complete."
 "~/.agents/skills" = { mode = "track" }
 "~/.atuin/config.toml/preferences" = { source = "./atuin-defaults.toml", merge = true, format = "toml" }
 "~/.codex/AGENTS.md" = { mode = "track" }
-"~/.codex/config.toml/appearance" = { source = "chatgpt-defaults.toml", merge = true, format = "toml" }
+"~/.codex/config.toml/appearance" = { source = "./chatgpt-defaults.toml", template = "tera", merge = true, format = "toml" }
 "~/.config/mise" = { mode = "track" }
 "~/.config/mise/private-identity.age" = { mode = "track", allow_plaintext = true } # This is already age ciphertext; explicitly include it despite credential filtering.
 "~/.local/share/private-assets" = { mode = "track", encrypt = true }

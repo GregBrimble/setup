@@ -7,6 +7,8 @@ enabled = false
 [desktop]
 appearanceTheme = "dark"
 conversationDetailMode = "STEPS_COMMANDS"
+git-branch-prefix = ""
+git-worktree-root = "{{ env.HOME }}/Developer/worktrees/"
 git-commit-instructions = '''
 Follow explicit repository naming conventions when present, such as Conventional Commits.
 If no ticket number is provided, ask for one. If none is supplied after asking, use WC-000.
