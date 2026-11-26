@@ -5,6 +5,7 @@ enabled = false
 enabled = false
 
 [desktop]
+ambient-suggestions-enabled = false
 appearanceTheme = "dark"
 conversationDetailMode = "STEPS_COMMANDS"
 git-branch-prefix = ""
