@@ -5,14 +5,16 @@ elif [ -x "$HOME/.local/bin/mise" ]; then
 fi
 
 setopt auto_cd interactivecomments
-setopt extended_history hist_verify
+setopt extended_history hist_verify share_history
 
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+zmodload zsh/complist
 if (( ! $+functions[compdef] )); then
 	autoload -Uz compinit
 	compinit
 fi
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+zstyle ':completion:*' menu select
 
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
