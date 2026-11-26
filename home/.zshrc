@@ -5,7 +5,6 @@ elif [ -x "$HOME/.local/bin/mise" ]; then
 fi
 
 setopt auto_cd interactivecomments
-setopt extended_history hist_verify share_history
 
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 zmodload zsh/complist
