@@ -6,7 +6,6 @@ fi
 
 setopt auto_cd interactivecomments
 setopt extended_history hist_verify
-unsetopt hist_ignore_dups hist_expire_dups_first hist_ignore_space
 
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 if (( ! $+functions[compdef] )); then
