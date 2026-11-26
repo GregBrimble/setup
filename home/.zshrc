@@ -17,6 +17,7 @@ zstyle ':completion:*' menu select
 
 eval "$(zoxide init zsh)"
 eval "$(try init "$HOME/Developer/tries")"
+eval "$(atuin init zsh)"
 
 export CLICOLOR=1
 export LSCOLORS=GxFxCxDxBxegedabagaced
