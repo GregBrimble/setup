@@ -74,6 +74,7 @@ fi
 [bootstrap.packages]
 "brew:displayplacer" = "latest"
 "brew:age" = "latest"
+"brew:atuin" = "latest"
 "brew:gh" = "latest"
 "brew:jq" = "latest"
 "brew:container" = "latest"
