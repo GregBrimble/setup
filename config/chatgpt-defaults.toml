@@ -1,2 +1,27 @@
+[feedback]
+enabled = false
+
+[analytics]
+enabled = false
+
 [desktop]
 appearanceTheme = "dark"
+conversationDetailMode = "STEPS_COMMANDS"
+git-commit-instructions = '''
+Follow explicit repository naming conventions when present, such as Conventional Commits.
+If no ticket number is provided, ask for one. If none is supplied after asking, use WC-000.
+Use an uppercase ticket number and a sentence-case summary for commit subjects:
+<Ticket-number> <Short description of work>
+Example: WC-123 Sync users tables from db-1 to db-2.
+Reserve commit bodies for rare cases where the complexity warrants a specific callout.
+'''
+git-pr-instructions = '''
+Follow explicit repository naming conventions when present.
+If no ticket number is provided, ask for one. If none is supplied after asking, use WC-000.
+Use an uppercase ticket number and a sentence-case summary for pull request (PR)
+and merge request (MR) titles: <Ticket-number> <Short description of work>.
+Example: WC-123 Sync users' tables across DBs.
+Keep descriptions concise, usually at most two sentences. Call out anything
+particularly unusual or noteworthy for reviewers. Include screenshots for visual changes.
+Open every PR and MR as a draft.
+'''
