@@ -4,11 +4,15 @@ elif [ -x "$HOME/.local/bin/mise" ]; then
 	eval "$("$HOME/.local/bin/mise" activate zsh)"
 fi
 
+setopt auto_cd interactivecomments
+
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 if (( ! $+functions[compdef] )); then
 	autoload -Uz compinit
 	compinit
 fi
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
