@@ -28,3 +28,19 @@ Keep descriptions concise, usually at most two sentences. Call out anything
 particularly unusual or noteworthy for reviewers. Include screenshots for visual changes.
 Open every PR and MR as a draft.
 '''
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#0078ff"
+accentSource = "custom"
+contrast = 60
+ink = "#ffffff"
+opaqueWindows = false
+surface = "#000000"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+code = '"Berkeley Mono"'
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#40c977"
+diffRemoved = "#fa423e"
+skill = "#ad7bf9"
