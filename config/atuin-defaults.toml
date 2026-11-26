@@ -1,0 +1,5 @@
+enter_accept = false
+update_check = false
+
+[keymap.inspector]
+enter = "return-selection"

@@ -413,6 +413,7 @@ echo "Bootstrap: complete."
 
 [dotfiles]
 "~/.agents/skills" = { mode = "track" }
+"~/.atuin/config.toml/preferences" = { source = "./atuin-defaults.toml", merge = true, format = "toml" }
 "~/.codex/AGENTS.md" = { mode = "track" }
 "~/.codex/config.toml/appearance" = { source = "chatgpt-defaults.toml", merge = true, format = "toml" }
 "~/.config/mise" = { mode = "track" }
