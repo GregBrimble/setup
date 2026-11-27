@@ -17,9 +17,6 @@ exclude = [
 [history.encryption]
 recipients = ["age1fc7ev2ppfzndqvm8fk0v6647pnp35quy37vk274zwv0guzh2edps5flrle"]
 
-[tools]
-rust = "stable"
-
 [bootstrap.directories]
 "~/.config/mise" = { mode = "0711" }
 "~/.ssh" = { mode = "0711" }
