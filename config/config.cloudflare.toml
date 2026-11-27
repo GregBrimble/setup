@@ -16,6 +16,7 @@ _.path = ["/opt/homebrew/opt/libpq/bin"]
 "brew-cli:hashicorp/tap/vault" = "latest"
 "brew-cli:cloudflare/engineering/dbmgr" = "latest"
 "brew-cli:cloudflare/engineering/cf-k8s-tools" = "latest"
+"brew-cli:cloudflare/engineering/docker-credential-cloudflared" = "latest"
 
 [tasks."bootstrap:warp-certs"]
 description = "Configure Cloudflare WARP certificates"
