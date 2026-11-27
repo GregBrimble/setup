@@ -6,7 +6,8 @@ fi
 
 setopt auto_cd interactivecomments
 
-fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+typeset -U fpath
+fpath=("$HOME/.local/share/zsh/site-functions" /opt/homebrew/share/zsh/site-functions "${fpath[@]}")
 zmodload zsh/complist
 if (( ! $+functions[compdef] )); then
 	autoload -Uz compinit
